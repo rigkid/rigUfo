@@ -6,7 +6,7 @@
 #include "CFontAxis.h"
 #include "CFontCell.h"
 #include "CFontComponent.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontGroup.h"
 #include "CFontKern.h"
@@ -104,7 +104,7 @@ void destroyFontEntities(MEcs& ecs) {
 			kill.push_back(e);
 		}
 	};
-	take(ecs.registry().view<ecs::CFontFace>());
+	take(ecs.registry().view<ecs::CFontFaceSource>());
 	take(ecs.registry().view<ecs::CFontLayer>());
 	take(ecs.registry().view<ecs::CFontGlyph>());
 	take(ecs.registry().view<ecs::CFontComponent>());
@@ -154,7 +154,7 @@ UfoResult loadUfoDir(MEcs& ecs, const fs::path& root) {
 	const std::string family = info.string("familyName", "Untitled");
 	const std::string style = info.string("styleName", "Regular");
 	auto face = ecs.createEntity(family + " " + style);
-	ecs::CFontFace facePod;
+	ecs::CFontFaceSource facePod;
 	facePod.family = family;
 	facePod.style = style;
 	facePod.unitsPerEm = static_cast<float>(info.number("unitsPerEm", 1000));
@@ -186,7 +186,7 @@ UfoResult loadUfoDir(MEcs& ecs, const fs::path& root) {
 		code.text = readText(feaPath);
 		ecs.addComponent(fea, code);
 		parentTo(ecs, fea, face);
-		ecs.getComponent<ecs::CFontFace>(face).features = "features.fea";
+		ecs.getComponent<ecs::CFontFaceSource>(face).features = "features.fea";
 	}
 
 	std::vector<std::pair<std::string, fs::path>> layers;
@@ -302,17 +302,17 @@ UfoResult loadUfoDir(MEcs& ecs, const fs::path& root) {
 
 bool saveUfoDir(MEcs& ecs, const fs::path& root, std::string* error) {
 	entt::entity face = entt::null;
-	for (auto e : ecs.registry().view<ecs::CFontFace>()) {
+	for (auto e : ecs.registry().view<ecs::CFontFaceSource>()) {
 		face = e;
 		break;
 	}
 	if (face == entt::null) {
 		if (error) {
-			*error = "no CFontFace";
+			*error = "no CFontFaceSource";
 		}
 		return false;
 	}
-	const auto& facePod = ecs.getComponent<ecs::CFontFace>(face);
+	const auto& facePod = ecs.getComponent<ecs::CFontFaceSource>(face);
 
 	std::error_code ec;
 	fs::create_directories(root, ec);

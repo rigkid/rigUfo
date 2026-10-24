@@ -1,7 +1,7 @@
 #include "UfoRoundtrip.h"
 
 #include "CCode.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontKern.h"
 #include "CPath.h"
@@ -90,8 +90,8 @@ bool roundtripFromContractJson(MEcs& ecs, const project::ComponentSerializerRegi
 		return false;
 	}
 
-	if (ecs.registry().view<ecs::CFontFace>().begin() ==
-		ecs.registry().view<ecs::CFontFace>().end()) {
+	if (ecs.registry().view<ecs::CFontFaceSource>().begin() ==
+		ecs.registry().view<ecs::CFontFaceSource>().end()) {
 		if (error) {
 			*error = "no face after load";
 		}

@@ -21,7 +21,7 @@ struct UfoResult {
 UfoResult loadUfo(MEcs& ecs, const std::string& path);
 
 /**
- * @brief Write the first `CFontFace` and its children as `.ufo` or `.ufoz`.
+ * @brief Write the first `CFontFaceSource` and its children as `.ufo` or `.ufoz`.
  */
 bool saveUfo(MEcs& ecs, const std::string& path, std::string* error = nullptr);
 
