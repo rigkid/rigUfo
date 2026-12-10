@@ -13,6 +13,11 @@
       "ref": "main"
     },
     {
+      "name": "rigFont",
+      "url": "https://github.com/rigkid/rigFont.git",
+      "ref": "main"
+    },
+    {
       "name": "rigComponent",
       "url": "https://github.com/rigkid/rigComponent.git",
       "ref": "main"

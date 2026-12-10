@@ -37,10 +37,9 @@ bool samePath(const ecs::CPath& a, const ecs::CPath& b) {
 
 } // namespace
 
-bool roundtripFromContractJson(MEcs& ecs, const project::ComponentSerializerRegistry& codecs,
-							   const std::string& jsonPath, const std::string& ufoDir,
+bool roundtripFromContractJson(MEcs& ecs, const std::string& jsonPath, const std::string& ufoDir,
 							   std::string* error) {
-	auto imported = project::importContractFile(ecs, jsonPath, codecs);
+	auto imported = project::importContractFile(ecs, jsonPath);
 	if (!imported.ok) {
 		if (error) {
 			*error = imported.error.empty() ? "import failed" : imported.error;
