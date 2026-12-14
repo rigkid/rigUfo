@@ -11,7 +11,9 @@
 
 #include <spdlog/spdlog.h>
 
-UfoRoundtripApp::UfoRoundtripApp() { settings().appName = "ufoRoundtrip"; }
+UfoRoundtripApp::UfoRoundtripApp() {
+	settings().appName = "ufoRoundtrip";
+}
 
 void UfoRoundtripApp::setup() {
 	auto* packs = m_engine->getPackManager();
