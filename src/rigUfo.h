@@ -5,7 +5,7 @@
 namespace rigkit {
 
 /**
- * @brief `.ufo` / `.ufoz` read/write into `rig.font.*` PODs.
+ * @brief `.ufo` / `.ufoz` read/write into @c rig.font\.* PODs.
  */
 class rigUfo : public IPack {
   public:

@@ -15,7 +15,7 @@ struct UfoResult {
 };
 
 /**
- * @brief Read a `.ufo` directory or `.ufoz` zip into `rig.font.*` + `CPath`.
+ * @brief Read a `.ufo` directory or `.ufoz` zip into @c rig.font\.* + `CPath`.
  * @details Replaces existing font entities. Does not touch unrelated ECS data.
  */
 UfoResult loadUfo(MEcs& ecs, const std::string& path);
